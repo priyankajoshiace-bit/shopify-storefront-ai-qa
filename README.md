@@ -1,90 +1,69 @@
-# Shopify QA Project
+## Qe MultiShip – AI-Assisted Storefront QA Automation
 
-## Project Overview
-This project is a QA portfolio showcasing **UI test automation with Playwright** and **API testing with Postman** against a real Shopify storefront.
+### Overview
 
-Target storefront: **CartJS Dev** (`https://cartjs-dev.myshopify.com`), a public Shopify demo storefront suitable for safe customer-flow testing.
+This project also includes an AI-assisted QA automation framework for testing the Qe MultiShip Shopify app.
 
-## Tools Used
-- JavaScript (Node.js)
-- Playwright (`@playwright/test`) for UI automation
-- Postman Collection v2.1 for API testing
-- Newman for command-line Postman execution
+The goal is to verify whether configuration changes made in the Shopify Admin are correctly reflected on the customer-facing storefront.
 
-## Target Site
-- URL: `https://cartjs-dev.myshopify.com`
-- Platform: Shopify storefront
+### Testing Workflow
 
-## Scope of Testing
-### In scope
-- Home page content validation
-- Header/navigation checks
-- Product browsing controls (dropdown/options)
-- Add-to-cart flows
-- Cart validation
-- Cart quantity update
-- Remove from cart
-- Basic negative/state-reset checks
-- Public Shopify AJAX/cart/search/product endpoints
+1. QA manually updates Qe MultiShip settings in Shopify Admin.
+2. QA saves the configuration.
+3. Test cases and expected results are maintained in Excel and supporting test-data files.
+4. Playwright executes automated storefront checks.
+5. Test results are evaluated against the expected behavior.
+6. Screenshots and reports support defect investigation.
 
-### Out of scope
-- Real checkout and payments
-- Account registration/login abuse
-- Order placement
-- Security/performance testing
+### Technologies
 
-## Project Structure
+- **OpenCode:** AI coding assistant for generating and maintaining automation scripts.
+- **Playwright:** Browser-based UI test automation.
+- **JavaScript / Node.js:** Automation framework.
+- **Excel:** Test-case management and test data.
+- **Git and GitHub:** Version control and repository hosting.
+
+### Qe MultiShip Project Files
+
 ```text
-.
-├── docs/
-│   ├── bug-report-samples.md
-│   ├── test-cases.md
-│   ├── test-plan.md
-│   └── test-summary.md
-├── playwright/
-│   ├── pages/
-│   │   └── homePage.js
-│   ├── tests/
-│   │   └── storefront-ui.spec.js
-│   └── utils/
-│       └── cartApi.js
-├── postman/
-│   └── shopify-public-api.postman_collection.json
-├── .gitignore
-├── package.json
-├── playwright.config.js
-└── README.md
+playwright/
+├── qe-tests/
+│   ├── qe-generated-cases.spec.js
+│   └── qe-multiship.spec.js
+└── utils/
+    ├── adminPreview.js
+    ├── formVerification.js
+    ├── generatedCaseRunner.js
+    ├── reportWriter.js
+    └── storeAccess.js
+
+test-data/
+├── qe-form-config.json
+├── qe-multiship-form-test-cases-and-bug-reports.xlsx
+└── qe-multiship-generated-test-cases.json
+
+playwright.qe.config.js
 ```
 
-## Setup Steps
-1. Install Node.js (18+ recommended).
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Install Playwright browser binaries:
-   ```bash
-   npx playwright install
-   ```
+### Run Qe MultiShip Tests
 
-## Run Playwright UI Tests
 ```bash
-npm run test:ui
+npx playwright test --config=playwright.qe.config.js --headed
 ```
 
-Optional:
-- Headed mode: `npm run test:ui:headed`
-- Open HTML report: `npm run test:ui:report`
+### Testing Boundaries
 
-## Run Postman/Newman API Tests
-```bash
-npm run test:api
-```
+- Admin configuration changes are performed manually.
+- Automated tests focus on storefront verification.
+- Real payments and order placement are excluded.
+- Passwords and credentials must remain outside version control.
 
-## Sample Findings / Observations
-- Cart operations use Shopify AJAX endpoints (`/cart/add.js`, `/cart/change.js`, `/cart.js`).
-- Some storefront features (e.g., predictive search endpoint) may vary by theme config and can return non-200 statuses in valid scenarios.
-- Due to public-site variability, assertions are intentionally practical and non-destructive.
+### Test Execution Status
 
-## Project Summary
-Built a JavaScript QA automation portfolio project using Playwright and Postman/Newman to validate real-world Shopify storefront browsing and cart flows. Implemented reusable page objects/utilities, UI and API regression coverage, and QA documentation (test plan, test cases, bug reports, and summary report).
+The framework includes generated test cases and a separate Qe MultiShip test module. Test discovery and successful execution are different: actual pass, fail, skipped, and blocked counts should be taken from completed test runs.
+
+### Project Attribution
+
+This repository was forked from [Dragon-Abyss/shopify-testing](https://github.com/Dragon-Abyss/shopify-testing).
+
+The original CartJS Playwright and Postman testing framework is retained. Qe MultiShip test modules, supporting test data, and AI-assisted QA automation work extend that foundation.
