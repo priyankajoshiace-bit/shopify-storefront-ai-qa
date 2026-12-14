@@ -1,0 +1,4245 @@
+{
+  "_meta": {
+    "title": "Qe Multiship Admin Form -> Storefront generated test cases",
+    "generatedDate": "2026-12-11",
+    "sources": [
+      "Admin Form-tab screenshot (image.png)",
+      "Admin Form PDF prints (11/12/2026 15:56-15:59)",
+      "test-data/qe-form-config.json (central expected values)",
+      "test-data/qe-multiship-form-test-cases-and-bug-reports.xlsx (property workbook)"
+    ],
+    "executionStatus": "Not executed - sample approval pending. No scenario in this file was run during generation.",
+    "counts": {
+      "total": 161,
+      "byCategory": {
+        "Boundary": 27,
+        "Functional": 31,
+        "Negative": 19,
+        "Positive": 20,
+        "Regression": 4,
+        "UI/UX": 48,
+        "Validation": 12
+      },
+      "byModule": {
+        "Additional Other Fields": 29,
+        "Additional Settings": 8,
+        "Address Details": 35,
+        "Company Information": 11,
+        "Country Configuration": 4,
+        "Personal Information": 34,
+        "Regression": 4,
+        "Shipping Form": 2,
+        "Street Address": 34
+      },
+      "byAutomationStatus": {
+        "Blocked - Capture Admin Setting": 1,
+        "Deferred - Submit Behaviour Discovery": 1,
+        "Deferred - Submit/Cancel Behaviour Discovery": 1,
+        "Deferred - Validation Phase": 37,
+        "Manual Admin Change Required": 11,
+        "Manual Admin Change Required - Deferred Validation": 10,
+        "Manual Review": 1,
+        "Planned - Ready for Storefront Discovery": 99
+      }
+    },
+    "globalAssumptions": [
+      "Storefront Shipping Form behaviour was partially observed in headed discovery: modal has no Saved Address section, most inputs have empty placeholder attributes, State is a dropdown, and custom fields are present with DOM names TText/TNumber/TEmail/TTextarea/TCheckbox/TDate/'TDate 1'. Cases asserting Preview-only behaviour are expected to FAIL and become bug candidates until clarified.",
+      "Required/Display radio selections for fields other than First Name were not legible in PDF print; required/display expectations are based on Preview asterisks/visibility and must be confirmed live in Admin.",
+      "Exact validation messages, maximum lengths, whitespace trimming, phone/ZIP formats, and submit/cancel destinations are not documented; those cases record actual behaviour instead of inventing rules.",
+      "Submit with valid data is deferred until its destination is discovered; it must never proceed to Shopify checkout/payment in automation.",
+      "Allowed Shipping Countries selected set was not legible in the PDF modal print (A-E start only); exact-options cases are blocked on live capture."
+    ]
+  },
+  "testCases": [
+    {
+      "testCaseId": "QE-GEN-001",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "First Name1",
+      "property": "Display Field",
+      "scenario": "Verify First Name1 field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'First Name1' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-002",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "First Name1",
+      "property": "Field Label",
+      "scenario": "Verify First Name1 label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'First Name1' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-003",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "First Name1",
+      "property": "Placeholder Text",
+      "scenario": "Verify First Name1 placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Enter Full Name 1'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-004",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "First Name1",
+      "property": "Label Text Color",
+      "scenario": "Verify First Name1 label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #AE2929",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-005",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "First Name1",
+      "property": "Font Size",
+      "scenario": "Verify First Name1 label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 20px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-006",
+      "module": "Personal Information",
+      "category": "Positive",
+      "field": "First Name1",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid First Name1 value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Aarav"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'Aarav' into the First Name1 field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'Aarav' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-007",
+      "module": "Personal Information",
+      "category": "Negative",
+      "field": "First Name1",
+      "property": "Required validation (blank)",
+      "scenario": "Leave First Name1 blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-008",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "First Name1",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in First Name1",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-009",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "First Name1",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in First Name1",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-010",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "Last Name",
+      "property": "Display Field",
+      "scenario": "Verify Last Name field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Last Name' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-011",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Last Name",
+      "property": "Field Label",
+      "scenario": "Verify Last Name label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Last Name' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-012",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Last Name",
+      "property": "Placeholder Text",
+      "scenario": "Verify Last Name placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Last name'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-013",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Last Name",
+      "property": "Label Text Color",
+      "scenario": "Verify Last Name label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-014",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Last Name",
+      "property": "Font Size",
+      "scenario": "Verify Last Name label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-015",
+      "module": "Personal Information",
+      "category": "Positive",
+      "field": "Last Name",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Last Name value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Sharma"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'Sharma' into the Last Name field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'Sharma' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-016",
+      "module": "Personal Information",
+      "category": "Negative",
+      "field": "Last Name",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Last Name blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-017",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "Last Name",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Last Name",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-018",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "Last Name",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Last Name",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-019",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "Phone",
+      "property": "Display Field",
+      "scenario": "Verify Phone field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Phone' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-020",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Phone",
+      "property": "Field Label",
+      "scenario": "Verify Phone label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Phone' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-021",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Phone",
+      "property": "Placeholder Text",
+      "scenario": "Verify Phone placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Phone number'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Preview placeholder differs from Admin Placeholder Text for this field; storefront is asserted against the Admin value"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-022",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Phone",
+      "property": "Label Text Color",
+      "scenario": "Verify Phone label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-023",
+      "module": "Personal Information",
+      "category": "UI/UX",
+      "field": "Phone",
+      "property": "Font Size",
+      "scenario": "Verify Phone label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-024",
+      "module": "Personal Information",
+      "category": "Positive",
+      "field": "Phone",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Phone value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "9876543210"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type '9876543210' into the Phone field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value '9876543210' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-025",
+      "module": "Personal Information",
+      "category": "Negative",
+      "field": "Phone",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Phone blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-026",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "Phone",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Phone",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-027",
+      "module": "Personal Information",
+      "category": "Boundary",
+      "field": "Phone",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Phone",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-028",
+      "module": "Company Information",
+      "category": "Functional",
+      "field": "Company",
+      "property": "Display Field",
+      "scenario": "Verify Company field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Company' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-029",
+      "module": "Company Information",
+      "category": "UI/UX",
+      "field": "Company",
+      "property": "Field Label",
+      "scenario": "Verify Company label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Company' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-030",
+      "module": "Company Information",
+      "category": "UI/UX",
+      "field": "Company",
+      "property": "Placeholder Text",
+      "scenario": "Verify Company placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Company name'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Preview placeholder differs from Admin Placeholder Text for this field; storefront is asserted against the Admin value"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-031",
+      "module": "Company Information",
+      "category": "UI/UX",
+      "field": "Company",
+      "property": "Label Text Color",
+      "scenario": "Verify Company label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-032",
+      "module": "Company Information",
+      "category": "UI/UX",
+      "field": "Company",
+      "property": "Font Size",
+      "scenario": "Verify Company label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-033",
+      "module": "Company Information",
+      "category": "Positive",
+      "field": "Company",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Company value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Test Company Ltd"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'Test Company Ltd' into the Company field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'Test Company Ltd' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-034",
+      "module": "Company Information",
+      "category": "Negative",
+      "field": "Company",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Company blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-035",
+      "module": "Company Information",
+      "category": "Boundary",
+      "field": "Company",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Company",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-036",
+      "module": "Company Information",
+      "category": "Boundary",
+      "field": "Company",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Company",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-037",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Address",
+      "property": "Display Field",
+      "scenario": "Verify Address field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Address' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-038",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Address",
+      "property": "Field Label",
+      "scenario": "Verify Address label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Address' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-039",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Address",
+      "property": "Placeholder Text",
+      "scenario": "Verify Address placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Address'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-040",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Address",
+      "property": "Label Text Color",
+      "scenario": "Verify Address label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-041",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Address",
+      "property": "Font Size",
+      "scenario": "Verify Address label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-042",
+      "module": "Street Address",
+      "category": "Positive",
+      "field": "Address",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Address value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "123 Test Street"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type '123 Test Street' into the Address field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value '123 Test Street' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-043",
+      "module": "Street Address",
+      "category": "Negative",
+      "field": "Address",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Address blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-044",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Address",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Address",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-045",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Address",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Address",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-046",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Apartment",
+      "property": "Display Field",
+      "scenario": "Verify Apartment field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Apartment' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-047",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Apartment",
+      "property": "Field Label",
+      "scenario": "Verify Apartment label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Apartment' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-048",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Apartment",
+      "property": "Placeholder Text",
+      "scenario": "Verify Apartment placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'Apartment, suite, etc.'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Preview placeholder differs from Admin Placeholder Text for this field; storefront is asserted against the Admin value"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-049",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Apartment",
+      "property": "Label Text Color",
+      "scenario": "Verify Apartment label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-050",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Apartment",
+      "property": "Font Size",
+      "scenario": "Verify Apartment label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-051",
+      "module": "Street Address",
+      "category": "Positive",
+      "field": "Apartment",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Apartment value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Flat 4B"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'Flat 4B' into the Apartment field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'Flat 4B' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-052",
+      "module": "Street Address",
+      "category": "Negative",
+      "field": "Apartment",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Apartment blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-053",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Apartment",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Apartment",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-054",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Apartment",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Apartment",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-055",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "City",
+      "property": "Display Field",
+      "scenario": "Verify City field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'City' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-056",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "City",
+      "property": "Field Label",
+      "scenario": "Verify City label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'City' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-057",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "City",
+      "property": "Placeholder Text",
+      "scenario": "Verify City placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'City'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-058",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "City",
+      "property": "Label Text Color",
+      "scenario": "Verify City label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-059",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "City",
+      "property": "Font Size",
+      "scenario": "Verify City label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-060",
+      "module": "Address Details",
+      "category": "Positive",
+      "field": "City",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid City value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Test City"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'Test City' into the City field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'Test City' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-061",
+      "module": "Address Details",
+      "category": "Negative",
+      "field": "City",
+      "property": "Required validation (blank)",
+      "scenario": "Leave City blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-062",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "City",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in City",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-063",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "City",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in City",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-064",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "Country",
+      "property": "Display Field",
+      "scenario": "Verify Country field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Country' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-065",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "Country",
+      "property": "Field Label",
+      "scenario": "Verify Country label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Country' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-066",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "Country",
+      "property": "Placeholder Text",
+      "scenario": "Verify Country placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Dropdown first/placeholder option text is 'Select Country'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Admin Placeholder Text is 'Country'; Preview/storefront dropdown placeholder option is 'Select Country'"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-067",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "Country",
+      "property": "Label Text Color",
+      "scenario": "Verify Country label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-068",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "Country",
+      "property": "Font Size",
+      "scenario": "Verify Country label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-069",
+      "module": "Address Details",
+      "category": "Positive",
+      "field": "Country",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Country value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "first-non-placeholder-option"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'first-non-placeholder-option' into the Country field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'first-non-placeholder-option' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-070",
+      "module": "Address Details",
+      "category": "Negative",
+      "field": "Country",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Country blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-071",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "Country",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Country",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-072",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "Country",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Country",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-073",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "State",
+      "property": "Display Field",
+      "scenario": "Verify State field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'State' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-074",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "State",
+      "property": "Field Label",
+      "scenario": "Verify State label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'State' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-075",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "State",
+      "property": "Placeholder Text",
+      "scenario": "Verify State placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'State'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-076",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "State",
+      "property": "Label Text Color",
+      "scenario": "Verify State label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-077",
+      "module": "Address Details",
+      "category": "UI/UX",
+      "field": "State",
+      "property": "Font Size",
+      "scenario": "Verify State label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-078",
+      "module": "Address Details",
+      "category": "Positive",
+      "field": "State",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid State value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "first-non-placeholder-option-after-country-selection"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type 'first-non-placeholder-option-after-country-selection' into the State field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value 'first-non-placeholder-option-after-country-selection' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-079",
+      "module": "Address Details",
+      "category": "Negative",
+      "field": "State",
+      "property": "Required validation (blank)",
+      "scenario": "Leave State blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-080",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "State",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in State",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-081",
+      "module": "Address Details",
+      "category": "Boundary",
+      "field": "State",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in State",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-082",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Zip Code",
+      "property": "Display Field",
+      "scenario": "Verify Zip Code field is visible (Display Field)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "'Zip Code' field is visible on the storefront recipient/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-083",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Zip Code",
+      "property": "Field Label",
+      "scenario": "Verify Zip Code label text",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible label text equals 'Zip Code' (case-insensitive; storefront CSS may uppercase it)",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-084",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Zip Code",
+      "property": "Placeholder Text",
+      "scenario": "Verify Zip Code placeholder",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Input placeholder equals 'ZIP code'",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-085",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Zip Code",
+      "property": "Label Text Color",
+      "scenario": "Verify Zip Code label color",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed color equals #000000",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-086",
+      "module": "Street Address",
+      "category": "UI/UX",
+      "field": "Zip Code",
+      "property": "Font Size",
+      "scenario": "Verify Zip Code label font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Label computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-087",
+      "module": "Street Address",
+      "category": "Positive",
+      "field": "Zip Code",
+      "property": "Valid value entry",
+      "scenario": "Enter a valid Zip Code value and verify it is retained (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "123456"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type '123456' into the Zip Code field",
+        "Assert the input value is retained",
+        "Do not click Submit/NEXT/checkout in this phase"
+      ],
+      "expectedResult": "Field accepts fake value '123456' and retains it in the input before any submit action",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-088",
+      "module": "Street Address",
+      "category": "Negative",
+      "field": "Zip Code",
+      "property": "Required validation (blank)",
+      "scenario": "Leave Zip Code blank despite Required setting",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Submission is blocked with a validation message for this field and the browser stays on the recipient/address form (never advances to Shopify checkout)",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation message text is not documented; capture actual message during validation phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-089",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Zip Code",
+      "property": "Boundary (whitespace)",
+      "scenario": "Enter whitespace only in Zip Code",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "   "
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Whitespace-only value is treated as empty by required validation in the deferred validation phase; actual behaviour recorded if trimming differs",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Whitespace trimming behaviour is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-090",
+      "module": "Street Address",
+      "category": "Boundary",
+      "field": "Zip Code",
+      "property": "Boundary (long input)",
+      "scenario": "Enter a long value (100 chars) in Zip Code",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Type a 100-character value into the field",
+        "Record whether the value is retained, truncated, or rejected; screenshot",
+        "Do not submit"
+      ],
+      "expectedResult": "Actual long-input behaviour is recorded (accepted, truncated, or validation message); no specific length limit is asserted because none is documented",
+      "priority": "Low",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "No maximum length is documented for this field in the Admin PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-091",
+      "module": "Personal Information",
+      "category": "Validation",
+      "field": "Phone",
+      "property": "Format validation",
+      "scenario": "Enter letters in Phone field and validate format",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "abcdefghij"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Phone validation rejects non-numeric/letters-only input in the deferred validation phase, or actual behaviour is recorded if no format validation exists",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact phone format regex is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-092",
+      "module": "Street Address",
+      "category": "Validation",
+      "field": "Zip Code",
+      "property": "Format validation",
+      "scenario": "Enter an invalid ZIP/Postal Code format",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "!!@@##"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "ZIP/Postal Code validation behaviour for an invalid format is recorded in the deferred phase; no country-specific format is asserted without documentation",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Postal-code format depends on selected country and is not documented in the PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-093",
+      "module": "Address Details",
+      "category": "Negative",
+      "field": "Country",
+      "property": "Required validation (no selection)",
+      "scenario": "Submit Country with no selection",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Country required validation blocks submission in the deferred phase and the form stays on the recipient page",
+      "priority": "High",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-094",
+      "module": "Address Details",
+      "category": "Positive",
+      "field": "Country",
+      "property": "Country/State dependency",
+      "scenario": "Select a Country and verify State options update",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "country": "first-non-placeholder-option"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After selecting the first real Country option, the State control shows 'Select State' plus state options for that country (or a text State input if no options exist); actual behaviour recorded",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Country-dependent State behaviour is not documented in the PDFs"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-095",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Submit",
+      "property": "Button Label Text",
+      "scenario": "Verify Submit button label is visible",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A button with exact text 'Submit' is visible on the storefront shipping/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-096",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Submit",
+      "property": "Button colors",
+      "scenario": "Verify Submit button colors",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Button text/background computed colors match Admin settings (#ffffff on #52a38f)",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-097",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Submit",
+      "property": "Font Size",
+      "scenario": "Verify Submit button font size",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Button computed font-size equals 14px",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-098",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Cancel",
+      "property": "Button Label Text",
+      "scenario": "Verify Cancel button label is visible",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A button with exact text 'Cancel' is visible on the storefront shipping/address form",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-099",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Cancel",
+      "property": "Button colors",
+      "scenario": "Verify Cancel button colors",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Button text/background computed colors match Admin settings (#000000 on #ffffff)",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-100",
+      "module": "Additional Settings",
+      "category": "UI/UX",
+      "field": "Cancel",
+      "property": "Font Size",
+      "scenario": "Verify Cancel button font size (capture Admin setting first)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After capturing the Cancel Font Size value live in Admin, button computed font-size equals that value",
+      "priority": "Low",
+      "automationStatus": "Blocked - Capture Admin Setting",
+      "assumptions": [
+        "No Cancel Font Size control was visible in the PDF pages"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-101",
+      "module": "Additional Settings",
+      "category": "Functional",
+      "field": "Cancel",
+      "property": "Cancel behaviour",
+      "scenario": "Cancel button closes/discards the address form without applying it",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Clicking Cancel closes the shipping form modal and the recipient row Full Address remains unchanged/placeholder text",
+      "priority": "High",
+      "automationStatus": "Deferred - Submit/Cancel Behaviour Discovery",
+      "assumptions": [
+        "Cancel behaviour is inferred from its label; not documented in the PDFs. Verify before executing."
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-102",
+      "module": "Additional Settings",
+      "category": "Positive",
+      "field": "Submit",
+      "property": "Submit behaviour",
+      "scenario": "Submit button applies a valid fake recipient address",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "note": "Use fake values for every required standard + custom field"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Clicking Submit with valid fake data for all required fields applies the address to the recipient row (Full Address cell updates) without entering Shopify checkout",
+      "priority": "High",
+      "automationStatus": "Deferred - Submit Behaviour Discovery",
+      "assumptions": [
+        "Submit behaviour is inferred from the Preview button label; actual post-submit destination must be discovered before execution. Never continue to checkout/payment."
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-103",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TText",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TText' (Text) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TText' is visible on the storefront address form and its control type matches 'Text'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-104",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TText",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Text value in custom field 'TText' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Test text"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter 'Test text' in 'TText'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Text value 'Test text' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-105",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TText",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TText' (Text)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-106",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TText",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TText' (Text)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-107",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TNumber",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TNumber' (Number) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TNumber' is visible on the storefront address form and its control type matches 'Number'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-108",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TNumber",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Number value in custom field 'TNumber' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "12345"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter '12345' in 'TNumber'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Number value '12345' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-109",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TNumber",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TNumber' (Number)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "abc-not-a-number"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-110",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TNumber",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TNumber' (Number)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-111",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TEmail",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TEmail' (Email) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TEmail' is visible on the storefront address form and its control type matches 'Email'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-112",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TEmail",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Email value in custom field 'TEmail' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "test.recipient@example.com"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter 'test.recipient@example.com' in 'TEmail'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Email value 'test.recipient@example.com' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-113",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TEmail",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TEmail' (Email)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "not-an-email"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-114",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TEmail",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TEmail' (Email)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-115",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TTextarea",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TTextarea' (Textarea (Multi-line)) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TTextarea' is visible on the storefront address form and its control type matches 'Textarea (Multi-line)'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-116",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TTextarea",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Textarea (Multi-line) value in custom field 'TTextarea' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "Gate code 1234 (fake)"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter 'Gate code 1234 (fake)' in 'TTextarea'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Textarea (Multi-line) value 'Gate code 1234 (fake)' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-117",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TTextarea",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TTextarea' (Textarea (Multi-line))",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": ""
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-118",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TTextarea",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TTextarea' (Textarea (Multi-line))",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-119",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TCheckbox",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TCheckbox' (Checkbox) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TCheckbox' is visible on the storefront address form and its control type matches 'Checkbox'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-120",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TCheckbox",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Checkbox value in custom field 'TCheckbox' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "checked"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter 'checked' in 'TCheckbox'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Checkbox value 'checked' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-121",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TCheckbox",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TCheckbox' (Checkbox)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "unchecked"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-122",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TCheckbox",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TCheckbox' (Checkbox)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-123",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TDate",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TDate' (Date) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TDate' is visible on the storefront address form and its control type matches 'Date'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-124",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TDate",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Date value in custom field 'TDate' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "2026-12-31"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter '2026-12-31' in 'TDate'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Date value '2026-12-31' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-125",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TDate",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TDate' (Date)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "31/99/9999-invalid"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-126",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TDate",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TDate' (Date)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-127",
+      "module": "Additional Other Fields",
+      "category": "Functional",
+      "field": "TDate",
+      "property": "Visibility + Type",
+      "scenario": "Verify custom field 'TDate' (Date) is visible with correct type",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A field for 'TDate' is visible on the storefront address form and its control type matches 'Date'",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-128",
+      "module": "Additional Other Fields",
+      "category": "Positive",
+      "field": "TDate",
+      "property": "Valid value entry",
+      "scenario": "Enter valid Date value in custom field 'TDate' (no submit)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "2026-12-31"
+      },
+      "testSteps": [
+        "Open recipient address form",
+        "Enter '2026-12-31' in 'TDate'",
+        "Assert the value/state is retained",
+        "Do not submit"
+      ],
+      "expectedResult": "Field accepts fake Date value '2026-12-31' and retains it before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-129",
+      "module": "Additional Other Fields",
+      "category": "Negative",
+      "field": "TDate",
+      "property": "Validation (invalid/empty)",
+      "scenario": "Enter invalid/empty value in required custom field 'TDate' (Date)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "31/99/9999-invalid"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Required/type validation for this custom field is recorded in the deferred validation phase; submission does not advance to checkout",
+      "priority": "Medium",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "Exact validation messages per custom type are not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-130",
+      "module": "Additional Other Fields",
+      "category": "Boundary",
+      "field": "TDate",
+      "property": "Boundary",
+      "scenario": "Boundary check for custom field 'TDate' (Date)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "empty-or-long-value-see-steps"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Empty value is treated as missing for a Required custom field (deferred validation); long/edge input actual behaviour is recorded without asserting an undocumented limit",
+      "priority": "Low",
+      "automationStatus": "Deferred - Validation Phase",
+      "assumptions": [
+        "No length limits are documented for custom fields"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-131",
+      "module": "Additional Other Fields",
+      "category": "UI/UX",
+      "field": "TDate",
+      "property": "Duplicate labels",
+      "scenario": "Verify the two Date custom fields are distinguishable",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Both Date custom fields are present and distinguishable on the storefront form (Admin lists two rows both named 'TDate'; storefront DOM may suffix the second as 'TDate 1')",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Intent of duplicate 'TDate' names is not documented; first run already observed DOM names 'TDate' and 'TDate 1'"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-132",
+      "module": "Shipping Form",
+      "category": "Functional",
+      "field": "Saved Address",
+      "property": "Saved Address dropdown",
+      "scenario": "Verify Saved Address dropdown",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Saved Address dropdown is visible with default text 'Your Addresses' (per Admin Preview)",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Known discrepancy: the real storefront address modal observed in discovery has no Saved Address section. This case documents the Preview expectation and is expected to FAIL until clarified."
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-133",
+      "module": "Shipping Form",
+      "category": "UI/UX",
+      "field": "Shipping Form",
+      "property": "Field order",
+      "scenario": "Verify shipping-form field order matches Preview",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Visible field order equals: Saved Address > First Name1 > Last Name > Company > Address > Apartment > City > Country > State > Zip Code > Phone",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-134",
+      "module": "Country Configuration",
+      "category": "Functional",
+      "field": "Country",
+      "property": "Allowed countries",
+      "scenario": "Verify Country dropdown contains only allowed countries",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Country dropdown placeholder is 'Select Country' and options exactly match the allowed set captured live in Admin",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Selected allowed-country set is not legible in the PDF modal print; capture the live selected set or the storefront option list first"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-135",
+      "module": "Country Configuration",
+      "category": "Positive",
+      "field": "Country",
+      "property": "Country selection",
+      "scenario": "Select an allowed country in the Country dropdown",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "country": "first-non-placeholder-option"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "An allowed country can be selected and remains selected in the dropdown before any submit action",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-136",
+      "module": "Country Configuration",
+      "category": "Negative",
+      "field": "Country",
+      "property": "Disallowed country absent",
+      "scenario": "Verify a non-allowed country cannot be selected",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "A country outside the allowed set is absent from the storefront dropdown options",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Requires the captured allowed set first"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-137",
+      "module": "Country Configuration",
+      "category": "Functional",
+      "field": "Country",
+      "property": "Select/Deselect All",
+      "scenario": "Admin change-driven: Select/Deselect All Countries reflects on storefront",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually uses Select/Deselect All Countries in Admin, saves, and updates allowedCountries.expectedOptions in JSON, the storefront dropdown matches the new set",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Change-driven case: the agent must not perform this Admin change in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-138",
+      "module": "Regression",
+      "category": "Regression",
+      "field": "Navigation",
+      "property": "Recipient page",
+      "scenario": "MultiShip navigation regression (existing QE-MS-001 flow)",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Unlock > pinned product > Add to cart > /cart > enable Shipping to multiple addresses lands on /pages/multi-address-shipping with 'Ship to Multiple Addresses' and 'Add Recipient Details'; NEXT/checkout not clicked",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-139",
+      "module": "Regression",
+      "category": "Regression",
+      "field": "Cart",
+      "property": "Product + quantity",
+      "scenario": "Cart product and quantity regression before MultiShip toggle",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Cart page shows the pinned product name and quantity spinbutton value 1 before enabling the toggle",
+      "priority": "High",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": []
+    },
+    {
+      "testCaseId": "QE-GEN-140",
+      "module": "Regression",
+      "category": "Regression",
+      "field": "Navigation",
+      "property": "Empty-cart access",
+      "scenario": "Direct recipient-page visit without cart items records actual behaviour",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open a fresh storefront session with an empty cart",
+        "Go directly to /pages/multi-address-shipping",
+        "Record URL, headings and screenshots",
+        "Do not add items or proceed"
+      ],
+      "expectedResult": "Actual behaviour is recorded (redirect, empty state, or recipient page with no rows); no specific redirect target is asserted because it is not documented",
+      "priority": "Low",
+      "automationStatus": "Manual Review",
+      "assumptions": [
+        "Direct-access behaviour without cart items is not documented"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-141",
+      "module": "Regression",
+      "category": "Regression",
+      "field": "Shipping to multiple addresses",
+      "property": "Toggle default state",
+      "scenario": "Toggle default state on cart page",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "Shipping to multiple addresses toggle starts unchecked/un-enabled before interaction when a cart item exists",
+      "priority": "Medium",
+      "automationStatus": "Planned - Ready for Storefront Discovery",
+      "assumptions": [
+        "Default toggle state was observed unchecked in headed discovery; re-verify after any Admin/theme change"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-142",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "First Name1",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide First Name1 via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the First Name1 field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-143",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "Last Name",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Last Name via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Last Name field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-144",
+      "module": "Personal Information",
+      "category": "Functional",
+      "field": "Phone",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Phone via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Phone field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-145",
+      "module": "Company Information",
+      "category": "Functional",
+      "field": "Company",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Company via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Company field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-146",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Address",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Address via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Address field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-147",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Apartment",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Apartment via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Apartment field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-148",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "City",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide City via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the City field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-149",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "Country",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Country via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Country field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-150",
+      "module": "Address Details",
+      "category": "Functional",
+      "field": "State",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide State via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the State field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-151",
+      "module": "Street Address",
+      "category": "Functional",
+      "field": "Zip Code",
+      "property": "Display Field = No",
+      "scenario": "Change-driven: hide Zip Code via Admin Display Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {},
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Display Field to No, saves in Admin, and updates qe-form-config.json display=false, the Zip Code field is hidden on the storefront",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-152",
+      "module": "Personal Information",
+      "category": "Validation",
+      "field": "First Name1",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make First Name1 optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank First Name1 no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-153",
+      "module": "Personal Information",
+      "category": "Validation",
+      "field": "Last Name",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Last Name optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Last Name no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-154",
+      "module": "Personal Information",
+      "category": "Validation",
+      "field": "Phone",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Phone optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Phone no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-155",
+      "module": "Company Information",
+      "category": "Validation",
+      "field": "Company",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Company optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Company no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-156",
+      "module": "Street Address",
+      "category": "Validation",
+      "field": "Address",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Address optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Address no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-157",
+      "module": "Street Address",
+      "category": "Validation",
+      "field": "Apartment",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Apartment optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Apartment no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-158",
+      "module": "Address Details",
+      "category": "Validation",
+      "field": "City",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make City optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank City no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-159",
+      "module": "Address Details",
+      "category": "Validation",
+      "field": "Country",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Country optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Country no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-160",
+      "module": "Address Details",
+      "category": "Validation",
+      "field": "State",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make State optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank State no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    },
+    {
+      "testCaseId": "QE-GEN-161",
+      "module": "Street Address",
+      "category": "Validation",
+      "field": "Zip Code",
+      "property": "Required Field = No",
+      "scenario": "Change-driven: make Zip Code optional via Admin Required Field = No",
+      "preconditions": [
+        "Admin Form settings saved as documented in qe-form-config.json",
+        "Storefront unlocked with the existing local helper",
+        "Pinned product added to cart and MultiShip recipient address form opened (no checkout)"
+      ],
+      "testData": {
+        "value": "",
+        "note": "Fake valid data for all other required fields"
+      },
+      "testSteps": [
+        "Open storefront, unlock it, add the pinned product, open /cart",
+        "Enable 'Shipping to multiple addresses' and open the recipient address form",
+        "Perform the field action described in the scenario",
+        "Capture a screenshot and record actual result"
+      ],
+      "expectedResult": "After the user manually sets Required Field to No, saves, updates JSON required=false, and the deferred validation phase is approved: a blank Zip Code no longer blocks on that field",
+      "priority": "Medium",
+      "automationStatus": "Manual Admin Change Required - Deferred Validation",
+      "assumptions": [
+        "Template case: agent does not change Admin settings in this phase"
+      ]
+    }
+  ]
+}

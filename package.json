@@ -23,6 +23,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.53.0",
+    "dotenv": "^18.0.10",
     "newman": "^6.2.1"
   }
 }

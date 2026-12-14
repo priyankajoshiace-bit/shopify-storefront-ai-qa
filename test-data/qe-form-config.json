@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "source": "Shopify Admin Qe Multiship > Settings > Form tab (screenshot + PDF prints dated 11/12/2026)",
+    "purpose": "Central expected-values file for Admin-to-Storefront verification. Update this file (not Playwright scripts) when Admin configuration changes.",
+    "notes": [
+      "Required/Display radio selections for fields other than First Name were not legible in PDF print; expected values below are based on the Admin Preview/sub-tab asterisks and must be confirmed live in Admin.",
+      "previewPlaceholder is what the Admin Preview showed; the validator asserts against the Admin Placeholder Text value. Differences are intentional mismatch checks."
+    ]
+  },
+  "storefront": {
+    "baseURL": "https://qeqastore.myshopify.com",
+    "productPath": "/products/14k-bloom-earrings",
+    "productName": "14k Bloom Earrings",
+    "recipientPageUrl": "/pages/multi-address-shipping",
+    "fullAddressPlaceholder": "Click here to add an address"
+  },
+  "fields": [
+    { "id": "first-name", "section": "Personal Information", "adminTab": "First Name", "label": "First Name1", "placeholder": "Enter Full Name 1", "previewPlaceholder": "Enter Full Name 1", "colorHex": "#AE2929", "fontSizePx": 20, "display": true, "required": true, "controlType": "text" },
+    { "id": "last-name", "section": "Personal Information", "adminTab": "Last Name", "label": "Last Name", "placeholder": "Last name", "previewPlaceholder": "Last name", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "phone", "section": "Personal Information", "adminTab": "Phone Number", "label": "Phone", "placeholder": "Phone number", "previewPlaceholder": "Phone", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "company", "section": "Company Information", "adminTab": "Company", "label": "Company", "placeholder": "Company name", "previewPlaceholder": "Company", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "address", "section": "Street Address", "adminTab": "Address", "label": "Address", "placeholder": "Address", "previewPlaceholder": "Address", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "apartment", "section": "Street Address", "adminTab": "Apartment / Suite", "label": "Apartment", "placeholder": "Apartment, suite, etc.", "previewPlaceholder": "Apartment", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "city", "section": "Address Details", "adminTab": "City", "label": "City", "placeholder": "City", "previewPlaceholder": "City", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "country", "section": "Address Details", "adminTab": "Country", "label": "Country", "placeholder": "Country", "previewPlaceholder": "Select Country", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "dropdown" },
+    { "id": "state", "section": "Address Details", "adminTab": "State / Province", "label": "State", "placeholder": "State", "previewPlaceholder": "State", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" },
+    { "id": "zip-code", "section": "Street Address", "adminTab": "ZIP / Postal Code", "label": "Zip Code", "placeholder": "ZIP code", "previewPlaceholder": "ZIP code", "colorHex": "#000000", "fontSizePx": 14, "display": true, "required": true, "controlType": "text" }
+  ],
+  "buttons": {
+    "submit": { "label": "Submit", "textColorHex": "#ffffff", "backgroundColorHex": "#52a38f", "fontSizePx": 14 },
+    "cancel": { "label": "Cancel", "textColorHex": "#000000", "backgroundColorHex": "#ffffff", "fontSizePx": null }
+  },
+  "customFields": [
+    { "name": "TText", "required": true, "type": "Text" },
+    { "name": "TNumber", "required": true, "type": "Number" },
+    { "name": "TEmail", "required": true, "type": "Email" },
+    { "name": "TTextarea", "required": true, "type": "Textarea (Multi-line)" },
+    { "name": "TCheckbox", "required": true, "type": "Checkbox" },
+    { "name": "TDate", "required": true, "type": "Date" },
+    { "name": "TDate", "required": true, "type": "Date" }
+  ],
+  "savedAddress": { "label": "Saved Address", "defaultText": "Your Addresses" },
+  "fieldOrder": ["Saved Address", "First Name1", "Last Name", "Company", "Address", "Apartment", "City", "Country", "State", "Zip Code", "Phone"],
+  "allowedCountries": {
+    "status": "captured-from-storefront-2026-12-11",
+    "source": "Observed on the actual storefront Country dropdown (31 options including placeholder). Admin modal PDF ticks were not legible, so verify this set against live Admin when possible; until then this is a storefront regression baseline, not Admin-verified truth.",
+    "placeholderOption": "Select Country",
+    "expectedOptions": ["Select Country", "Albania", "Australia", "Austria", "Belgium", "Canada", "Czech Republic", "Denmark", "Finland", "France", "Germany", "Hong Kong", "India", "Ireland", "Israel", "Italy", "Japan", "South Korea", "Malaysia", "Netherlands", "New Zealand", "Norway", "Poland", "Portugal", "Singapore", "Spain", "Sweden", "Switzerland", "United Arab Emirates", "United Kingdom", "United States"]
+  }
+}
