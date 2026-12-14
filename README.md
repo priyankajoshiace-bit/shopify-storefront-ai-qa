@@ -51,12 +51,15 @@ playwright.qe.config.js
 npx playwright test --config=playwright.qe.config.js --headed
 ```
 
-### Testing Boundaries
+### Testing Scope and Boundaries
 
-- Admin configuration changes are performed manually.
-- Automated tests focus on storefront verification.
-- Real payments and order placement are excluded.
-- Passwords and credentials must remain outside version control.
+- Customer-facing Shopify Storefront (frontend) only.
+- Shopify Admin settings are configured and saved manually before test execution.
+- Playwright verifies whether the saved Admin configurations are correctly reflected on the storefront.
+- Automated testing covers frontend UI elements, behavior, validations, and customer-facing functionality.
+- Shopify Admin backend functionality and configuration management are not part of automated testing.
+- Real checkout, payment processing, and order placement are excluded.
+- Store credentials and passwords are stored locally and excluded from version control.
 
 ### Test Execution Status
 
